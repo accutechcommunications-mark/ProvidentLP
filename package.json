@@ -1,0 +1,26 @@
+{
+  "name": "provident-legacy-partners",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5174 --strictPort",
+    "build": "tsc && vite build",
+    "deploy:dev": "npm run build && wrangler deploy",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "lint": "tsc --noEmit",
+    "lint:styles": "stylelint \"src/**/*.css\"",
+    "guardrails:inline": "node scripts/check-style-guardrails.mjs",
+    "guardrails": "npm run lint && npm run lint:styles && npm run guardrails:inline"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.3",
+    "daisyui": "5.7.32",
+    "stylelint": "17.15.0",
+    "stylelint-config-standard": "40.0.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "6.0.2",
+    "vite": "8.2.2",
+    "wrangler": "4.120.0"
+  }
+}

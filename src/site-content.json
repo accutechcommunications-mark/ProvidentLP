@@ -1,0 +1,156 @@
+{
+  "brand": { "name": "PROVIDENT", "subtitle": "Legacy Partners", "email": "contact@providentlegacypartners.com" },
+  "navigation": {
+    "about": ["About Us", "Our Team", "Our Process", "Who We Serve", "Our Community"],
+    "workLabel": "How We Work"
+  },
+  "hero": {
+    "eyebrow": "Your Life. Your Goals. A Connected Plan.",
+    "title": "Your financial life. One connected plan.",
+    "supporting": "Connect your business, retirement, investments, and legacy through a strategy built around your goals.",
+    "subtitle": "Provident Legacy Partners",
+    "poster": "/assets/ocean.svg",
+    "video": "/assets/ocean.mp4",
+    "mediaNote": ""
+  },
+  "strategy": {
+    "emphasis": "Strategy:",
+    "title": "the beginning of your financial health - not a catch word.",
+    "intro": "Visit the famous \"White Board\" with George Case, our founder.",
+    "videos": [
+      { "title": "Apply Our Method", "subtitle": "30 minutes to change five strategies", "src": "/assets/video1.mov", "poster": "/assets/George-WhiteBoard1.jpeg", "posterAlt": "George Case teaching at a whiteboard" },
+      { "title": "More Than a Plan", "subtitle": "Financial Planning, built on YOUR goals, with realistic truth", "src": "", "poster": "/assets/George-WhiteBoard1.jpeg", "posterAlt": "George Case teaching at a whiteboard" },
+      { "title": "Begin Today", "subtitle": "Why it is not too late. Changes to start now for long-term stability", "src": "", "poster": "/assets/George-WhiteBoard1.jpeg", "posterAlt": "George Case teaching at a whiteboard" }
+    ]
+  },
+  "principles": {
+    "eyebrow": "A Foundation for What Comes Next",
+    "title": "Provident Legacy Partners - foundational change built on fundamental principles.",
+    "items": [
+      { "title": "Understand Your Priorities", "body": "Start with what matters to you and the questions you want to answer." },
+      { "title": "Map Your Financial Picture", "body": "Bring the pieces into view and explore how they connect." },
+      { "title": "Build a Coordinated Strategy", "body": "Discuss the options and how each decision supports your goals." },
+      { "title": "Review and Adapt", "body": "Revisit the plan as your life and priorities change." }
+    ],
+    "placeholderNote": "Proposed process for discussion; final steps and wording to be confirmed with George.",
+    "image": "/assets/GeorgeCaseCEO.png",
+    "imageAlt": "George Case, founder of Provident Legacy Partners"
+  },
+  "system": {
+    "eyebrow": "Every Decision, Connected",
+    "title": "How our System leads to a Full Financial Plan.",
+    "body": "More than a meeting: A system, a plan, a complete picture supporting your goals.",
+    "center": "Full Financial Plan",
+    "hint": "Choose a category to explore how it fits into your financial picture.",
+    "askCta": "Ask About This"
+  },
+  "audiences": {
+    "title": "Who We Serve",
+    "intro": "Different responsibilities. Different milestones. A financial picture built around you.",
+    "items": [
+      { "title": "Business Owners", "body": "Explore how business priorities, personal finances, and future transitions connect." },
+      { "title": "Medical Professionals", "body": "Make room to consider your financial goals alongside the demands of a medical career." },
+      { "title": "Nearing Retirement", "body": "Bring retirement timing, income needs, and the life you want next into one conversation." }
+    ]
+  },
+  "categories": [
+    { "name": "Tax Planning", "description": "Explore how tax considerations connect with your wider financial goals." },
+    { "name": "Business Strategy", "description": "Connect your business priorities with the financial life you are building." },
+    { "name": "Retirement", "description": "Consider the income, timing, and lifestyle you want your retirement plan to support." },
+    { "name": "Estate Planning", "description": "Bring your legacy priorities into the conversation with your legal and financial professionals." },
+    { "name": "Investment Strategy", "description": "Explore how your investment approach can align with your goals, time horizon, and risk tolerance." },
+    { "name": "Risk Management", "description": "Identify the uncertainties that could affect your plan and discuss ways to prepare." },
+    { "name": "Cash Flow", "description": "Understand how today's income and spending connect to tomorrow's priorities." }
+  ],
+  "team": {
+    "title": "Meet Our Team",
+    "intro": "Meet the people supporting your financial planning relationship.",
+    "certificateLabel": "View CFP® Certificate",
+    "members": [
+      {
+        "name": "George Case",
+        "credentials": "CFP® ChFC®",
+        "cfpId": "620726",
+        "role": "Founder",
+        "bio": "After being adopted from Russia in 2000, George grew up in Columbia, South Carolina. He graduated from Dutch Fork High School in 2016. He then obtained a Business degree in three years from North Greenville University. He got into the industry because he saw the impact his grandfather, who was a financial advisor, had in his client's lives, and George knew he wanted to do the same thing. In 2023, George joined Prudential and has spent most of his time learning how to serve business owners. He loves to educate people using a whiteboard with very simple examples, so his clients learn in every meeting.",
+        "image": "/assets/GeorgeCase.jpeg",
+        "imageAlt": "George Case, CFP® ChFC®",
+        "certificate": "/assets/cfpcert.png",
+        "certificateAlt": "CFP Board certificate awarded to George Case"
+      },
+      {
+        "name": "Andrew Di Pardo",
+        "credentials": "",
+        "cfpId": "",
+        "role": "Client Support Specialist",
+        "bio": "Andrew brings experience in film and television production, customer service, and financial services. He works alongside George to support ongoing client service needs, facilitate communication, and help ensure a seamless experience throughout the financial planning relationship.",
+        "image": "/assets/AndrewDiPardo.jpeg",
+        "imageAlt": "Andrew Di Pardo, Client Support Specialist",
+        "certificate": "",
+        "certificateAlt": ""
+      }
+    ]
+  },
+  "closing": {
+    "title": "Today is the beginning of your financial stability",
+    "image": "/assets/mountains.svg",
+    "imageAlt": "Illustrated Blue Ridge mountain landscape; final photograph to be supplied"
+  },
+  "consultation": {
+    "shortCta": "Schedule a Consult",
+    "cta": "Schedule a Consultation",
+    "title": "Schedule a Consultation Today",
+    "expectationsTitle": "What Will Happen During Your First Consultation",
+    "expectations": [
+      "You’ll share your financial wins, setbacks, and biggest goals while George gets to know you and what matters most.",
+      "You’ll meet George, learn about the practice, and explore one or two whiteboard concepts designed to provide practical value from the first meeting.",
+      "Plan for about 90 minutes. Include all decision-makers: both spouses, or every business partner who has a say in the decision.",
+      "Bring a high-level picture of income, debt, cash on hand, investment balances, and other assets. Approximate figures are enough; exact numbers aren’t needed.",
+      "You’ll leave with one or two practical ideas to address a problem or uncover an overlooked concern, plus a possible path forward with George’s team."
+    ],
+    "placeholderNote": "These consultation details reflect George’s current guidance and may be refined before publication.",
+    "reassurance": "Your first consultation has no fee and zero obligation.",
+    "help": "Start with a conversation. This form opens your email app with a draft; nothing is sent automatically. Please do not include account numbers or sensitive financial information."
+  },
+  "information": {
+    "About Us": "A connected approach to the goals, decisions, and people that shape your financial life.",
+    "Our Process": "Start with a conversation, explore the full picture, and connect the areas of your financial plan.",
+    "Who We Serve": "We serve business owners, medical professionals, and people nearing retirement.",
+    "Our Community": "Community stories and involvement will be added when supplied."
+  },
+  "footer": {
+    "tagline": "A complete picture. A more intentional tomorrow.",
+    "disclaimer": [
+      [
+        { "text": "LPL Enterprise " },
+        { "text": "Form CRS", "href": "https://www.lpl.com/lpl-enterprise.html" }
+      ],
+      [
+        { "text": "Check the background of this investment professional associated with this site on FINRA’s " },
+        { "text": "BrokerCheck", "href": "https://brokercheck.finra.org/" },
+        { "text": "." }
+      ],
+      [
+        { "text": "Securities and investment advisory services offered through LPL Enterprise (LPLE), a Registered Investment Advisor, Member " },
+        { "text": "FINRA", "href": "https://www.finra.org/" },
+        { "text": "/" },
+        { "text": "SIPC", "href": "https://www.sipc.org/" },
+        { "text": ", and an affiliate of LPL Financial." }
+      ],
+      [
+        { "text": "“Prudential Advisors” is a brand name for the proprietary retail sales channel of The Prudential Insurance Company of America (“PICA”) and its insurance company and other affiliates (collectively “Prudential”). Prudential Advisors financial professionals are licensed insurance agents of Prudential." }
+      ],
+      [
+        { "text": "Pursuant to a strategic relationship among Prudential, LPLE, and LPL Financial, Prudential Advisors financial professionals provide securities brokerage services and/or investment advice on securities solely as registered persons of LPLE, an affiliate of LPL Financial. These financial professionals are permitted to brand under “Prudential Advisors.” LPLE and LPL Financial are not affiliated with Sage Wealth Strategies or Prudential." }
+      ],
+      [
+        { "text": "The LPL Enterprise registered representative(s) associated with this website may discuss and/or transact business only with residents of the states in which they are properly registered or licensed. No offers may be made or accepted from any resident of any other state." }
+      ],
+      [
+        { "text": "The Million Dollar Round Table is a global membership of independent financial professionals, and qualifiers are based on production." }
+      ]
+    ],
+    "socialLinks": [],
+    "socialPending": "Social links will be added when official profiles are supplied."
+  }
+}

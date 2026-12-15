@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <path fill="#13294b" d="M0 0h800v500H0z"/>
+  <rect x="205" y="60" width="540" height="330" rx="5" fill="#f5f7fa"/>
+  <g fill="none" stroke="#13294b" stroke-width="5"><circle cx="460" cy="214" r="62"/><path d="M460 152v-45m62 107h65m-127 62v65m-62-127h-65"/></g>
+  <g fill="#13294b"><circle cx="167" cy="220" r="44"/><path d="M80 500V340q0-70 87-70t87 70v160z"/></g>
+  <path d="m145 279 22 70 22-70" fill="#fff"/>
+  <path d="m167 320 10 20-10 65-10-65" fill="#ecaa4d"/>
+  <text x="480" y="370" fill="#13294b" font-family="sans-serif" font-size="16" text-anchor="middle">WHITE BOARD SERIES / PREVIEW</text>
+</svg>
