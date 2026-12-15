@@ -18,7 +18,7 @@
     "title": "the beginning of your financial health - not a catch word.",
     "intro": "Visit the famous \"White Board\" with George Case, our founder.",
     "videos": [
-      { "title": "Apply Our Method", "subtitle": "30 minutes to change five strategies", "src": "/assets/video1.mov", "poster": "/assets/George-WhiteBoard1.jpeg", "posterAlt": "George Case teaching at a whiteboard" },
+      { "title": "Apply Our Method", "subtitle": "30 minutes to change five strategies", "src": "/assets/video1.mp4", "poster": "/assets/George-WhiteBoard1.jpeg", "posterAlt": "George Case teaching at a whiteboard" },
       { "title": "More Than a Plan", "subtitle": "Financial Planning, built on YOUR goals, with realistic truth", "src": "", "poster": "/assets/George-WhiteBoard1.jpeg", "posterAlt": "George Case teaching at a whiteboard" },
       { "title": "Begin Today", "subtitle": "Why it is not too late. Changes to start now for long-term stability", "src": "", "poster": "/assets/George-WhiteBoard1.jpeg", "posterAlt": "George Case teaching at a whiteboard" }
     ]

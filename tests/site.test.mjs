@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile, access } from 'node:fs/promises';
+import { readFile, access, stat } from 'node:fs/promises';
 import { buildConsultationEmail } from '../src/consultation-email.ts';
 
 const content = JSON.parse(await readFile(new URL('../src/site-content.json', import.meta.url), 'utf8'));
@@ -34,7 +34,8 @@ test('all seven categories, three videos, and local fallback assets are configur
     'Investment Strategy', 'Risk Management', 'Cash Flow',
   ]);
   assert.equal(content.strategy.videos.length, 3);
-  assert.equal(content.strategy.videos[0].src, '/assets/video1.mov');
+  assert.equal(content.strategy.videos[0].src, '/assets/video1.mp4');
+  assert.ok((await stat(new URL('../public/assets/video1.mp4', import.meta.url))).size < 25 * 1024 * 1024);
   assert.deepEqual(content.strategy.videos.slice(1).map(video => video.src), ['', '']);
   const assets = [
     content.hero.poster, content.hero.video, content.principles.image,
