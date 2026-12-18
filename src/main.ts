@@ -24,15 +24,6 @@ const logo = () => `<a href="#home" aria-label="${e(content.brand.name)} ${e(con
   </span>
   <img src="/assets/logo-wordmark.png" alt="" class="h-10 w-24 shrink-0 translate-y-2 object-contain opacity-0 transition duration-500 ease-out delay-150 group-data-[loaded=true]:translate-y-0 group-data-[loaded=true]:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none sm:h-12 sm:w-40">
 </a>`;
-const wheelPositions = [
-  'md:left-[41%] md:top-0',
-  'md:right-[3%] md:top-[19%]',
-  'md:right-0 md:top-[57%]',
-  'md:right-[12%] md:bottom-0',
-  'md:left-[12%] md:bottom-0',
-  'md:left-0 md:top-[57%]',
-  'md:left-[3%] md:top-[19%]',
-];
 const renderSocial = (links: readonly { label: string; url: string; icon: string }[]) => links.map(link => {
   if (!link.url.startsWith('https://')) throw new Error('Social links must use HTTPS.');
   return `<a class="link inline-flex items-center gap-2 underline-offset-4" href="${e(link.url)}" target="_blank" rel="noopener noreferrer"><img src="${localMedia(link.icon)}" alt="" class="size-4"> ${e(link.label)}</a>`;
@@ -65,7 +56,7 @@ app.innerHTML = `
         <details class="dropdown dropdown-end">
           <summary class="cursor-pointer py-2 text-sm font-semibold">${e(content.navigation.workLabel)} <span aria-hidden="true" class="ml-2">⌄</span></summary>
           <ul class="menu dropdown-content z-40 mt-3 w-56 rounded-box bg-paper p-2 text-navy shadow-xl">
-            ${content.categories.map((category, index) => `<li><button data-category="${index}">${e(category.name)}</button></li>`).join('')}
+            ${content.categories.map(category => `<li><a href="#service-${e(category.id)}">${e(category.name)}</a></li>`).join('')}
           </ul>
         </details>
       </nav>
@@ -122,28 +113,34 @@ app.innerHTML = `
       </div>
     </section>
 
-    <section id="system" aria-labelledby="system-title" class="scroll-mt-40 bg-mist px-6 py-20 text-navy lg:px-12 lg:py-28">
-      <div class="mx-auto grid max-w-[100rem] items-center gap-8 xl:grid-cols-[35fr_65fr]">
-        <div class="max-w-xl lg:pl-5 xl:self-start xl:pt-16">
-          <p class="mb-5 text-xs font-semibold uppercase tracking-[0.2em]">${e(content.system.eyebrow)}</p>
+    <section id="system" aria-labelledby="system-title" class="scroll-mt-40 bg-paper px-6 py-20 text-navy lg:px-16 lg:py-28">
+      <div class="mx-auto max-w-6xl">
+        <div class="text-center">
           <h2 id="system-title" class="font-serif text-4xl leading-tight lg:text-5xl">${e(content.system.title)}</h2>
-          <p class="mt-7 text-base leading-8">${e(content.system.body)}</p>
+          <p class="mt-4 text-lg leading-8">${e(content.system.intro)}</p>
         </div>
-        <div id="planning-wheel" aria-label="Financial Planning Categories" class="relative mx-auto grid w-full max-w-[52rem] grid-cols-2 gap-4 md:block md:aspect-square">
-          <div aria-hidden="true" class="pointer-events-none absolute inset-16 hidden rounded-full border border-navy/40 md:block"></div>
-          <div class="z-10 col-span-2 flex w-full max-w-md flex-col items-center justify-self-center text-center md:absolute md:inset-x-[22%] md:top-[22%] md:w-[56%] md:max-w-none">
-            <div id="planning-detail" role="region" aria-labelledby="planning-title" aria-live="polite" aria-atomic="true" class="flex aspect-square w-full flex-col items-center justify-center rounded-full border-2 border-gold bg-white p-6 text-navy md:p-8">
-              <h3 id="planning-title" class="font-serif text-2xl lg:text-3xl">${e(content.system.center)}</h3>
-              <p id="planning-description" class="mt-4 max-w-72 text-sm leading-6">${e(content.system.hint)}</p>
-            </div>
-            <button type="button" id="planning-ask" data-consult class="btn btn-primary mt-4 h-auto min-h-12 whitespace-normal border-2 border-gold px-6 py-3 text-sm hover:border-gold">${e(content.consultation.cta)} <span aria-hidden="true">↗</span></button>
-          </div>
-          ${content.categories.map((category, index) => `<button type="button" data-category="${index}" aria-controls="planning-detail" aria-pressed="false" class="btn btn-primary z-10 aspect-square h-auto min-h-0 w-full max-w-40 self-center justify-self-center whitespace-normal rounded-full border-2 border-gold p-3 text-center text-xs hover:border-gold aria-pressed:bg-gold aria-pressed:text-navy md:absolute md:w-[18%] md:max-w-none ${wheelPositions[index] ?? ''}">${e(category.name)}</button>`).join('')}
+        <div class="mt-12 grid gap-6 lg:grid-cols-2">
+          ${content.categories.map(category => `
+            <article id="service-${e(category.id)}" tabindex="-1" class="flex scroll-mt-40 flex-col rounded-box border border-navy/15 border-t-2 border-t-gold bg-planning-card p-6 sm:p-8">
+              <h3 class="font-serif text-2xl sm:text-3xl">${e(category.name)}</h3>
+              <div class="mt-6">
+                <h4 class="font-semibold">Characteristics</h4>
+                ${category.characteristicsIntro ? `<p class="mt-2 leading-7">${e(category.characteristicsIntro)}</p>` : ''}
+                <ul class="mt-2 list-disc space-y-1 pl-5 leading-7">${category.characteristics.map(item => `<li>${e(item)}</li>`).join('')}</ul>
+              </div>
+              <div class="mt-auto pt-6">
+                <h4 class="font-semibold">Frequency</h4>
+                <p class="mt-2 leading-7">${e(category.frequency)}</p>
+                <h4 class="mt-5 font-semibold">Cost</h4>
+                <p class="mt-2 leading-7">${e(category.cost)}</p>
+              </div>
+            </article>`).join('')}
         </div>
+        <div class="mt-10 text-center">${button()}</div>
       </div>
     </section>
 
-    <section id="who-we-serve" aria-labelledby="audiences-title" class="scroll-mt-40 bg-mist px-6 pb-20 text-navy lg:px-16 lg:pb-28">
+    <section id="who-we-serve" aria-labelledby="audiences-title" class="scroll-mt-40 bg-mist px-6 py-20 text-navy lg:px-16 lg:py-28">
       <div class="mx-auto max-w-6xl">
         <h2 id="audiences-title" class="font-serif text-4xl lg:text-5xl">${e(content.audiences.title)}</h2>
         <p class="mt-5 max-w-2xl leading-7">${e(content.audiences.intro)}</p>
@@ -240,7 +237,6 @@ const form = requiredElement('#consultation-form', HTMLFormElement);
 const status = requiredElement('#email-status', HTMLParagraphElement);
 const fallback = requiredElement('#email-fallback', HTMLAnchorElement);
 const closeMenus = () => document.querySelectorAll<HTMLDetailsElement>('nav details').forEach(menu => { menu.open = false; });
-let selectedCategory: number | undefined;
 
 document.addEventListener('click', event => {
   if (!(event.target instanceof Element)) return;
@@ -250,35 +246,16 @@ document.addEventListener('click', event => {
   if (!target) return;
   if (target.hasAttribute('data-consult')) {
     const topic = requiredElement('#consult-topic', HTMLSelectElement);
-    topic.value = target.id === 'planning-ask' && selectedCategory !== undefined
-      ? content.categories[selectedCategory]!.name
-      : 'A Complete Financial Plan';
+    topic.value = 'A Complete Financial Plan';
     information.close();
     closeMenus();
     consultation.showModal();
     return;
   }
-  const categoryIndex = target.dataset.category;
   const infoKey = target.dataset.information;
   let title: string | undefined;
   let body: string | undefined;
-  if (categoryIndex !== undefined) {
-    const index = Number(categoryIndex);
-    const category = content.categories[index];
-    if (!category) throw new Error(`Unknown planning category: ${categoryIndex}`);
-    selectedCategory = index;
-    requiredElement('#planning-title', HTMLHeadingElement).textContent = category.name;
-    requiredElement('#planning-description', HTMLParagraphElement).textContent = category.description;
-    document.querySelectorAll<HTMLButtonElement>('#planning-wheel [data-category]').forEach(control => {
-      control.setAttribute('aria-pressed', String(control.dataset.category === categoryIndex));
-    });
-    closeMenus();
-    if (target.closest('nav')) {
-      requiredElement('#system', HTMLElement).scrollIntoView({ behavior: 'instant', block: 'start' });
-      document.querySelector<HTMLButtonElement>(`#planning-wheel [data-category="${index}"]`)?.focus({ preventScroll: true });
-    }
-    return;
-  } else if (infoKey && Object.hasOwn(content.information, infoKey)) {
+  if (infoKey && Object.hasOwn(content.information, infoKey)) {
     title = infoKey;
     body = content.information[infoKey as keyof typeof content.information];
   }

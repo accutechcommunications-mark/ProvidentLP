@@ -9,30 +9,31 @@ test('consultation draft targets the approved address and preserves encoded visi
   const request = {
     name: ' Preview & Visitor ',
     email: 'visitor@example.com',
-    topic: 'Cash Flow',
+    topic: 'Asset Management',
     message: ' Goals & priorities?\nRetirement + business = one plan. ',
   };
   const href = buildConsultationEmail(content.brand.email, request);
   assert.equal(href.split('?')[0], 'mailto:george.case@prudential.com');
   const parameters = new URLSearchParams(href.split('?')[1]);
   assert.equal(parameters.get('subject'), 'Consultation Request - Provident Legacy Partners');
-  assert.equal(parameters.get('body'), `Name: Preview & Visitor\nEmail: visitor@example.com\nArea of interest: Cash Flow\n\nGoals & priorities?\nRetirement + business = one plan.`);
+  assert.equal(parameters.get('body'), `Name: Preview & Visitor\nEmail: visitor@example.com\nArea of interest: Asset Management\n\nGoals & priorities?\nRetirement + business = one plan.`);
   assert.equal([...parameters].length, 2);
 });
 
 test('incomplete requests and malformed recipient configuration fail explicitly', () => {
-  const request = { name: 'Visitor', email: 'visitor@example.com', topic: 'Retirement', message: '' };
+  const request = { name: 'Visitor', email: 'visitor@example.com', topic: 'Business Planning', message: '' };
   assert.throws(() => buildConsultationEmail('bad?bcc=other@example.com', request), /recipient/);
   for (const field of ['name', 'email', 'topic']) {
     assert.throws(() => buildConsultationEmail(content.brand.email, { ...request, [field]: ' ' }), /required/);
   }
 });
 
-test('all seven categories, three videos, and local fallback assets are configured', async () => {
+test('four planning categories, three videos, and local fallback assets are configured', async () => {
   assert.deepEqual(content.categories.map(category => category.name), [
-    'Risk Management', 'Business Strategy', 'Retirement', 'Estate Planning',
-    'Investment Strategy', 'Tax Planning', 'Cash Flow',
+    'Risk Management', 'Financial Planning', 'Business Planning', 'Asset Management',
   ]);
+  assert.equal(new Set(content.categories.map(category => category.id)).size, content.categories.length);
+  for (const category of content.categories) assert.match(category.id, /^[a-z]+(?:-[a-z]+)*$/);
   assert.equal(content.strategy.videos.length, 3);
   assert.equal(content.strategy.videos[0].src, '/assets/video1.mp4');
   assert.ok((await stat(new URL('../public/assets/video1.mp4', import.meta.url))).size < 25 * 1024 * 1024);
@@ -47,6 +48,16 @@ test('all seven categories, three videos, and local fallback assets are configur
     assert.match(asset, /^\/assets\/[\w.-]+$/);
     await access(new URL(`../public${asset}`, import.meta.url));
   }
+});
+
+test('planning categories provide characteristics, review frequency, and cost disclosures', () => {
+  for (const category of content.categories) {
+    assert.ok(category.characteristics.length > 0, `${category.name} needs characteristics`);
+    assert.ok(category.characteristics.every(item => item.trim()), `${category.name} has an empty characteristic`);
+    assert.ok(category.frequency.trim(), `${category.name} needs a review frequency`);
+    assert.ok(category.cost.trim(), `${category.name} needs a cost disclosure`);
+  }
+  assert.match(content.categories.find(category => category.name === 'Risk Management').cost, /commissions.*sales/i);
 });
 
 test('team profiles show George’s approved credentials and Andrew’s staff role', () => {
@@ -76,6 +87,7 @@ test('bonded theme pairs satisfy WCAG AA for normal text', async () => {
     ['#ffffff', token('navy')], [token('navy'), token('carolina')],
     [token('gold'), token('navy')], [token('navy'), token('gold')],
     [token('navy'), token('paper')], [token('navy'), token('mist')],
+    [token('navy'), token('planning-card')],
   ]) assert.ok(ratio(fg, bg) >= 4.5, `${fg}/${bg} must reach 4.5:1`);
 });
 
@@ -95,7 +107,6 @@ test('pale blue is universal across theme surfaces and replaces the original bra
 test('meeting draft preserves approved audiences, process structure and consultation reassurance', () => {
   assert.equal(content.hero.title, 'Your financial life. One connected plan.');
   assert.ok(content.hero.supporting.length > 0);
-  assert.match(content.system.body, /^More than a meeting:/);
   assert.deepEqual(content.audiences.items.map(item => item.title), [
     'Business Owners', 'Successful Professionals & Families', 'People Nearing Retirement',
   ]);

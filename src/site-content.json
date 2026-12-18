@@ -37,11 +37,8 @@
     "imageAlt": "George Case, founder of Provident Legacy Partners"
   },
   "system": {
-    "eyebrow": "Every Decision, Connected",
-    "title": "How our System leads to a Full Financial Plan.",
-    "body": "More than a meeting: A system, a plan, a complete picture supporting your goals.",
-    "center": "Full Financial Plan",
-    "hint": "Choose a category to explore how it fits into your financial picture."
+    "title": "The Provident System",
+    "intro": "Four connected areas. One financial plan."
   },
   "audiences": {
     "title": "Who We Serve",
@@ -53,13 +50,38 @@
     ]
   },
   "categories": [
-    { "name": "Risk Management", "description": "Identify the uncertainties that could affect your plan and discuss ways to prepare." },
-    { "name": "Business Strategy", "description": "Connect your business priorities with the financial life you are building." },
-    { "name": "Retirement", "description": "Consider the income, timing, and lifestyle you want your retirement plan to support." },
-    { "name": "Estate Planning", "description": "Bring your legacy priorities into the conversation with your legal and financial professionals." },
-    { "name": "Investment Strategy", "description": "Explore how your investment approach can align with your goals, time horizon, and risk tolerance." },
-    { "name": "Tax Planning", "description": "Explore how tax considerations connect with your wider financial goals." },
-    { "name": "Cash Flow", "description": "Understand how today's income and spending connect to tomorrow's priorities." }
+    {
+      "id": "risk-management",
+      "name": "Risk Management",
+      "characteristicsIntro": "",
+      "characteristics": ["Review financial risks", "Discuss solutions", "Implement the best solution for each financial risk"],
+      "frequency": "Policy reviews on an annual basis.",
+      "cost": "Commissions may be earned on product or investment sales."
+    },
+    {
+      "id": "financial-planning",
+      "name": "Financial Planning",
+      "characteristicsIntro": "Comprehensive analysis of some or all of the following:",
+      "characteristics": ["Net worth and cash flow", "Risk management", "Investment planning", "Tax strategies", "Retirement planning", "Estate planning strategies"],
+      "frequency": "Annual, semiannual, or quarterly. Meet as necessary to review and understand your financial plan.",
+      "cost": "Fee-based: Agreed-upon planning fee. Annual updates may be available."
+    },
+    {
+      "id": "business-planning",
+      "name": "Business Planning",
+      "characteristicsIntro": "Comprehensive analysis of some or all of the following:",
+      "characteristics": ["Buy-sell planning", "Executive compensation", "Business protection", "Group retirement plans", "Exit strategies"],
+      "frequency": "Annual, semiannual, or quarterly. Meet as necessary to review and implement your plan.",
+      "cost": "Fee-based: Agreed-upon planning fee. Annual updates may be available."
+    },
+    {
+      "id": "asset-management",
+      "name": "Asset Management",
+      "characteristicsIntro": "",
+      "characteristics": ["Asset allocation and rebalancing", "Risk management", "Portfolio management", "Tax considerations"],
+      "frequency": "Reviews on an annual or semiannual basis.",
+      "cost": "Fees based on the platform and account size, as agreed."
+    }
   ],
   "team": {
     "title": "Meet Our Team",
