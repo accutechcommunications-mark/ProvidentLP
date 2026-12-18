@@ -53,6 +53,7 @@ test('team profiles show George’s approved credentials and Andrew’s staff ro
   assert.equal(`${george.name} ${george.credentials}`, 'George Case CFP® ChFC®');
   assert.equal(george.cfpId, '620726');
   assert.equal(george.certificate, '/assets/cfpcert.png');
+  assert.equal(content.principles.image, george.image);
   assert.equal(andrew.name, 'Andrew Di Pardo');
   assert.equal(andrew.role, 'Client Support Specialist');
 });
@@ -95,7 +96,7 @@ test('meeting draft preserves approved audiences, process structure and consulta
   assert.ok(content.hero.supporting.length > 0);
   assert.match(content.system.body, /^More than a meeting:/);
   assert.deepEqual(content.audiences.items.map(item => item.title), [
-    'Business Owners', 'Medical Professionals', 'Nearing Retirement',
+    'Business Owners', 'Successful Professionals & Families', 'People Nearing Retirement',
   ]);
   assert.deepEqual(content.principles.items.map(item => item.title), [
     'Understand Your Priorities', 'Map Your Financial Picture',

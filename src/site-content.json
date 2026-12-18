@@ -33,7 +33,7 @@
       { "title": "Review and Adapt", "body": "Revisit the plan as your life and priorities change." }
     ],
     "placeholderNote": "Proposed process for discussion; final steps and wording to be confirmed with George.",
-    "image": "/assets/GeorgeCaseCEO.png",
+    "image": "/assets/GeorgeCase.jpeg",
     "imageAlt": "George Case, founder of Provident Legacy Partners"
   },
   "system": {
@@ -49,8 +49,8 @@
     "intro": "Different responsibilities. Different milestones. A financial picture built around you.",
     "items": [
       { "title": "Business Owners", "body": "Explore how business priorities, personal finances, and future transitions connect." },
-      { "title": "Medical Professionals", "body": "Make room to consider your financial goals alongside the demands of a medical career." },
-      { "title": "Nearing Retirement", "body": "Bring retirement timing, income needs, and the life you want next into one conversation." }
+      { "title": "Successful Professionals & Families", "body": "Make room to consider your financial goals alongside the demands of your career and family." },
+      { "title": "People Nearing Retirement", "body": "Bring retirement timing, income needs, and the life you want next into one conversation." }
     ]
   },
   "categories": [

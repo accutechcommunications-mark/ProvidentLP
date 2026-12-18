@@ -46,6 +46,7 @@ const consultationExpectations = () => `<h3 class="font-serif text-2xl">${e(cont
   <ol class="mt-5 list-decimal space-y-3 pl-5 text-sm leading-6">${content.consultation.expectations.map(item => `<li>${e(item)}</li>`).join('')}</ol>
   <p class="mt-5 font-semibold">${e(content.consultation.reassurance)}</p>
   <p class="mt-3 text-xs leading-5">${e(content.consultation.placeholderNote)}</p>`;
+const strategyVideos = content.strategy.videos.filter(video => video.src);
 
 app.innerHTML = `
   <a href="#main" class="btn btn-primary fixed -top-24 left-4 z-50 focus:top-4">Skip to Content</a>
@@ -86,22 +87,20 @@ app.innerHTML = `
         <h2 class="mt-8 font-serif text-xl sm:text-2xl">${e(content.hero.subtitle)}</h2>
         <div class="mt-10">${button(false, true)}</div>
         <p class="mt-4 text-sm">${e(content.consultation.reassurance)}</p>
-        <a href="#strategy" class="mt-16 inline-flex items-center gap-4 text-xs font-semibold uppercase tracking-widest">Explore the Full Picture <span aria-hidden="true">↓</span></a>
+        <a href="#system" class="mt-16 inline-flex items-center gap-4 text-xs font-semibold uppercase tracking-widest">Explore the Full Picture <span aria-hidden="true">↓</span></a>
       </div>
       <p id="hero-media-note" role="status" class="absolute bottom-5 right-6 max-w-64 text-right text-xs text-white">${e(content.hero.mediaNote)}</p>
     </section>
 
-    <section id="strategy" aria-labelledby="strategy-title" class="scroll-mt-40 bg-mist px-6 py-20 text-navy lg:px-16 lg:py-28">
+    ${strategyVideos.length > 1 ? `<section id="strategy" aria-labelledby="strategy-title" class="scroll-mt-40 bg-mist px-6 py-20 text-navy lg:px-16 lg:py-28">
       <div class="mx-auto max-w-6xl text-center">
         <h2 id="strategy-title" class="mx-auto max-w-4xl font-serif text-4xl leading-tight lg:text-5xl"><em class="text-gold [-webkit-text-stroke:2px_var(--color-navy)] [paint-order:stroke_fill]">${e(content.strategy.emphasis)}</em> ${e(content.strategy.title)}</h2>
         <p class="mt-7 text-lg">${e(content.strategy.intro)}</p>
-        <div class="mt-14 grid gap-8 text-left md:grid-cols-3">
-          ${content.strategy.videos.map((video, index) => `
+        <div class="mt-14 grid gap-8 text-left ${strategyVideos.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'}">
+          ${strategyVideos.map((video, index) => `
             <article class="group">
               <div class="relative overflow-hidden rounded-sm bg-navy">
-                ${video.src ? `<video controls playsinline preload="none" poster="${localMedia(video.poster)}" aria-label="${e(video.title)}" class="aspect-video w-full"><source src="${localMedia(video.src)}"></video>` : `
-                  <img src="${localMedia(video.poster)}" alt="${e(video.posterAlt)}" loading="lazy" class="aspect-video w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105">
-                  <span class="absolute bottom-3 left-3 rounded-sm bg-navy px-3 py-1 text-xs text-white">Video Coming Soon</span>`}
+                <video controls playsinline preload="none" poster="${localMedia(video.poster)}" aria-label="${e(video.title)}" class="aspect-video w-full"><source src="${localMedia(video.src)}"></video>
               </div>
               <div class="mt-5 flex items-baseline gap-3"><span class="text-xs font-semibold">0${index + 1}</span><h3 class="font-serif text-2xl">${e(video.title)}</h3></div>
               <p class="mt-3 max-w-sm text-sm leading-relaxed">${e(video.subtitle)}</p>
@@ -109,7 +108,7 @@ app.innerHTML = `
             </article>`).join('')}
         </div>
       </div>
-    </section>
+    </section>` : ''}
 
     <section id="principles" aria-labelledby="principles-title" class="grid scroll-mt-40 bg-navy text-white md:grid-cols-[35fr_65fr]">
       <img src="${localMedia(content.principles.image)}" alt="${e(content.principles.imageAlt)}" loading="lazy" class="h-full max-h-[38rem] min-h-80 w-full object-cover object-top md:max-h-none">
@@ -161,8 +160,8 @@ app.innerHTML = `
         <div class="mt-12 grid gap-8 lg:grid-cols-2">
           ${content.team.members.map(member => `
             <article class="overflow-hidden rounded-box bg-paper text-navy">
-              <img src="${localMedia(member.image)}" alt="${e(member.imageAlt)}" loading="lazy" class="h-80 w-full object-cover object-[center_25%]">
-              <div class="p-6 sm:p-8">
+              <img src="${localMedia(member.image)}" alt="${e(member.imageAlt)}" loading="lazy" class="aspect-[2/3] w-full object-cover object-top">
+              <div class="bg-paper p-6 sm:p-8">
                 <h3 class="font-serif text-2xl">${e(member.name)}${member.credentials ? ` ${e(member.credentials)}` : ''}</h3>
                 ${member.cfpId ? `<p class="mt-2 text-sm">CFP ID: ${e(member.cfpId)}</p>` : ''}
                 <p class="mt-2 font-semibold">${e(member.role)}</p>
