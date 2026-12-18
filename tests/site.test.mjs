@@ -41,6 +41,7 @@ test('all seven categories, three videos, and local fallback assets are configur
     content.hero.poster, content.hero.video, content.principles.image,
     content.closing.image, ...content.strategy.videos.flatMap(video => [video.src, video.poster]).filter(Boolean),
     ...content.team.members.flatMap(member => [member.image, member.certificate]).filter(Boolean),
+    ...content.footer.socialLinks.map(link => link.icon),
   ];
   for (const asset of assets) {
     assert.match(asset, /^\/assets\/[\w.-]+$/);

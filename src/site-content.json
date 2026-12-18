@@ -1,5 +1,5 @@
 {
-  "brand": { "name": "PROVIDENT", "subtitle": "Legacy Partners", "email": "george.case@prudential.com" },
+  "brand": { "name": "PROVIDENT", "subtitle": "Legacy Partners", "email": "george.case@prudential.com", "address": "101 N. Pine St, Spartanburg, SC 29302" },
   "navigation": {
     "about": ["About Us", "Our Team", "Our Process", "Who We Serve", "Our Community"],
     "workLabel": "How We Work"
@@ -148,7 +148,7 @@
         { "text": "The Million Dollar Round Table is a global membership of independent financial professionals, and qualifiers are based on production." }
       ]
     ],
-    "socialLinks": [{ "label": "LinkedIn", "url": "https://www.linkedin.com/in/george-case/" }],
+    "socialLinks": [{ "label": "LinkedIn", "url": "https://www.linkedin.com/in/george-case/", "icon": "/assets/linkedin.svg" }],
     "socialPending": "Social links will be added when official profiles are supplied."
   }
 }

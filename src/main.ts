@@ -33,9 +33,9 @@ const wheelPositions = [
   'md:left-0 md:top-[57%]',
   'md:left-[3%] md:top-[19%]',
 ];
-const renderSocial = (links: readonly { label: string; url: string }[]) => links.map(link => {
+const renderSocial = (links: readonly { label: string; url: string; icon: string }[]) => links.map(link => {
   if (!link.url.startsWith('https://')) throw new Error('Social links must use HTTPS.');
-  return `<a class="link underline-offset-4" href="${e(link.url)}" target="_blank" rel="noopener noreferrer">${e(link.label)}</a>`;
+  return `<a class="link inline-flex items-center gap-2 underline-offset-4" href="${e(link.url)}" target="_blank" rel="noopener noreferrer"><img src="${localMedia(link.icon)}" alt="" class="size-4"> ${e(link.label)}</a>`;
 }).join('');
 const renderDisclaimer = () => content.footer.disclaimer.map(paragraph => `<p>${paragraph.map(part => {
   if (!('href' in part)) return e(part.text);
@@ -191,7 +191,7 @@ app.innerHTML = `
     <div class="mx-auto max-w-6xl">
       <div class="grid gap-10 border-b border-navy/30 pb-12 md:grid-cols-2 lg:grid-cols-3">
         <div>${logo()}<p class="mt-6 max-w-64 text-sm leading-6">${e(content.footer.tagline)}</p></div>
-        <div><h2 class="text-sm font-semibold">Connect With Us</h2><a class="mt-5 block break-words text-sm underline underline-offset-4" href="mailto:${e(content.brand.email)}">${e(content.brand.email)}</a><div class="mt-6">${button()}</div></div>
+        <div><h2 class="text-sm font-semibold">Connect With Us</h2><a class="mt-5 block break-words text-sm underline underline-offset-4" href="mailto:${e(content.brand.email)}">${e(content.brand.email)}</a><address class="mt-3 text-sm not-italic">${e(content.brand.address)}</address><div class="mt-6">${button()}</div></div>
         <div><h2 class="text-sm font-semibold">Follow Along</h2><div class="mt-5 flex flex-col gap-3 text-sm">${content.footer.socialLinks.length ? renderSocial(content.footer.socialLinks) : `<p class="leading-6">${e(content.footer.socialPending)}</p>`}</div></div>
       </div>
       <h2 class="mt-8 text-xs font-semibold uppercase tracking-widest">Disclaimer</h2>
