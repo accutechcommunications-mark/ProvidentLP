@@ -13,7 +13,7 @@ test('consultation draft targets the approved address and preserves encoded visi
     message: ' Goals & priorities?\nRetirement + business = one plan. ',
   };
   const href = buildConsultationEmail(content.brand.email, request);
-  assert.equal(href.split('?')[0], 'mailto:contact@providentlegacypartners.com');
+  assert.equal(href.split('?')[0], 'mailto:george.case@prudential.com');
   const parameters = new URLSearchParams(href.split('?')[1]);
   assert.equal(parameters.get('subject'), 'Consultation Request - Provident Legacy Partners');
   assert.equal(parameters.get('body'), `Name: Preview & Visitor\nEmail: visitor@example.com\nArea of interest: Cash Flow\n\nGoals & priorities?\nRetirement + business = one plan.`);
@@ -30,8 +30,8 @@ test('incomplete requests and malformed recipient configuration fail explicitly'
 
 test('all seven categories, three videos, and local fallback assets are configured', async () => {
   assert.deepEqual(content.categories.map(category => category.name), [
-    'Tax Planning', 'Business Strategy', 'Retirement', 'Estate Planning',
-    'Investment Strategy', 'Risk Management', 'Cash Flow',
+    'Risk Management', 'Business Strategy', 'Retirement', 'Estate Planning',
+    'Investment Strategy', 'Tax Planning', 'Cash Flow',
   ]);
   assert.equal(content.strategy.videos.length, 3);
   assert.equal(content.strategy.videos[0].src, '/assets/video1.mp4');

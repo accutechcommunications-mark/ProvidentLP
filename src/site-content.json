@@ -1,5 +1,5 @@
 {
-  "brand": { "name": "PROVIDENT", "subtitle": "Legacy Partners", "email": "contact@providentlegacypartners.com" },
+  "brand": { "name": "PROVIDENT", "subtitle": "Legacy Partners", "email": "george.case@prudential.com" },
   "navigation": {
     "about": ["About Us", "Our Team", "Our Process", "Who We Serve", "Our Community"],
     "workLabel": "How We Work"
@@ -41,8 +41,7 @@
     "title": "How our System leads to a Full Financial Plan.",
     "body": "More than a meeting: A system, a plan, a complete picture supporting your goals.",
     "center": "Full Financial Plan",
-    "hint": "Choose a category to explore how it fits into your financial picture.",
-    "askCta": "Ask About This"
+    "hint": "Choose a category to explore how it fits into your financial picture."
   },
   "audiences": {
     "title": "Who We Serve",
@@ -54,12 +53,12 @@
     ]
   },
   "categories": [
-    { "name": "Tax Planning", "description": "Explore how tax considerations connect with your wider financial goals." },
+    { "name": "Risk Management", "description": "Identify the uncertainties that could affect your plan and discuss ways to prepare." },
     { "name": "Business Strategy", "description": "Connect your business priorities with the financial life you are building." },
     { "name": "Retirement", "description": "Consider the income, timing, and lifestyle you want your retirement plan to support." },
     { "name": "Estate Planning", "description": "Bring your legacy priorities into the conversation with your legal and financial professionals." },
     { "name": "Investment Strategy", "description": "Explore how your investment approach can align with your goals, time horizon, and risk tolerance." },
-    { "name": "Risk Management", "description": "Identify the uncertainties that could affect your plan and discuss ways to prepare." },
+    { "name": "Tax Planning", "description": "Explore how tax considerations connect with your wider financial goals." },
     { "name": "Cash Flow", "description": "Understand how today's income and spending connect to tomorrow's priorities." }
   ],
   "team": {
@@ -97,7 +96,6 @@
     "imageAlt": "Illustrated Blue Ridge mountain landscape; final photograph to be supplied"
   },
   "consultation": {
-    "shortCta": "Schedule a Consult",
     "cta": "Schedule a Consultation",
     "title": "Schedule a Consultation Today",
     "expectationsTitle": "What Will Happen During Your First Consultation",
@@ -150,7 +148,7 @@
         { "text": "The Million Dollar Round Table is a global membership of independent financial professionals, and qualifiers are based on production." }
       ]
     ],
-    "socialLinks": [],
+    "socialLinks": [{ "label": "LinkedIn", "url": "https://www.linkedin.com/in/george-case/" }],
     "socialPending": "Social links will be added when official profiles are supplied."
   }
 }

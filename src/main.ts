@@ -16,13 +16,13 @@ const localMedia = (path: string) => {
   }
   return e(path);
 };
-const button = (short = false, gold = false) => `<button type="button" data-consult class="btn ${gold ? 'btn-accent' : 'btn-primary'} min-h-12 h-auto whitespace-normal px-6 py-3 text-sm">${e(short ? content.consultation.shortCta : content.consultation.cta)} <span aria-hidden="true">↗</span></button>`;
-const logo = () => `<a href="#home" aria-label="${e(content.brand.name)} ${e(content.brand.subtitle)} home" data-brand-logo data-loaded="false" class="group flex shrink-0 items-center gap-3 text-navy">
-  <span class="relative size-12 shrink-0">
+const button = (gold = false) => `<button type="button" data-consult class="btn ${gold ? 'btn-accent' : 'btn-primary'} min-h-12 h-auto whitespace-normal px-6 py-3 text-sm">${e(content.consultation.cta)} <span aria-hidden="true">↗</span></button>`;
+const logo = () => `<a href="#home" aria-label="${e(content.brand.name)} ${e(content.brand.subtitle)} home" data-brand-logo data-loaded="false" class="group flex shrink-0 items-center gap-2 text-navy sm:gap-3">
+  <span class="relative size-10 shrink-0 sm:size-12">
     <img src="/assets/logo-border.png" alt="" class="absolute inset-0 size-full -translate-y-1 scale-95 opacity-0 transition duration-700 ease-out group-data-[loaded=true]:translate-y-0 group-data-[loaded=true]:scale-100 group-data-[loaded=true]:opacity-100 motion-reduce:translate-y-0 motion-reduce:scale-100 motion-reduce:opacity-100 motion-reduce:transition-none">
     <img src="/assets/logo-tree.png" alt="" class="absolute inset-0 size-full translate-y-2 scale-75 opacity-0 transition duration-700 ease-out delay-75 group-data-[loaded=true]:translate-y-0 group-data-[loaded=true]:scale-100 group-data-[loaded=true]:opacity-100 motion-reduce:translate-y-0 motion-reduce:scale-100 motion-reduce:opacity-100 motion-reduce:transition-none">
   </span>
-  <img src="/assets/logo-wordmark.png" alt="" class="h-12 w-40 shrink-0 translate-y-2 object-contain opacity-0 transition duration-500 ease-out delay-150 group-data-[loaded=true]:translate-y-0 group-data-[loaded=true]:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none">
+  <img src="/assets/logo-wordmark.png" alt="" class="h-10 w-24 shrink-0 translate-y-2 object-contain opacity-0 transition duration-500 ease-out delay-150 group-data-[loaded=true]:translate-y-0 group-data-[loaded=true]:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none sm:h-12 sm:w-40">
 </a>`;
 const wheelPositions = [
   'md:left-[41%] md:top-0',
@@ -51,7 +51,7 @@ const strategyVideos = content.strategy.videos.filter(video => video.src);
 app.innerHTML = `
   <a href="#main" class="btn btn-primary fixed -top-24 left-4 z-50 focus:top-4">Skip to Content</a>
   <header class="sticky top-0 z-30 border-b border-navy/20 bg-mist">
-    <div class="mx-auto flex max-w-screen-2xl flex-wrap items-center justify-between gap-4 px-5 py-4 lg:px-12">
+    <div class="mx-auto flex max-w-screen-2xl flex-wrap items-center justify-between gap-2 px-3 py-4 sm:gap-4 sm:px-5 lg:px-12">
       ${logo()}
       <nav aria-label="Main Navigation" class="order-3 flex w-full justify-center gap-6 md:order-none md:w-auto lg:gap-10">
         <details class="dropdown">
@@ -69,8 +69,8 @@ app.innerHTML = `
           </ul>
         </details>
       </nav>
-      <div class="hidden sm:block">${button(true)}</div>
-      <button type="button" data-consult class="btn btn-primary min-h-11 px-3 text-xs sm:hidden">Consult <span aria-hidden="true">↗</span></button>
+      <div class="hidden sm:block">${button()}</div>
+      <button type="button" data-consult class="btn btn-primary h-auto min-h-11 w-32 whitespace-normal px-3 py-2 text-xs sm:hidden">${e(content.consultation.cta)} <span aria-hidden="true">↗</span></button>
     </div>
   </header>
   <main id="main">
@@ -85,7 +85,7 @@ app.innerHTML = `
         <h1 id="hero-title" class="max-w-5xl font-serif text-4xl leading-tight sm:text-5xl lg:text-7xl">${e(content.hero.title)}</h1>
         <p class="mt-7 max-w-2xl text-lg leading-8 sm:text-xl">${e(content.hero.supporting)}</p>
         <h2 class="mt-8 font-serif text-xl sm:text-2xl">${e(content.hero.subtitle)}</h2>
-        <div class="mt-10">${button(false, true)}</div>
+        <div class="mt-10">${button(true)}</div>
         <p class="mt-4 text-sm">${e(content.consultation.reassurance)}</p>
         <a href="#system" class="mt-16 inline-flex items-center gap-4 text-xs font-semibold uppercase tracking-widest">Explore the Full Picture <span aria-hidden="true">↓</span></a>
       </div>
@@ -136,7 +136,7 @@ app.innerHTML = `
               <h3 id="planning-title" class="font-serif text-2xl lg:text-3xl">${e(content.system.center)}</h3>
               <p id="planning-description" class="mt-4 max-w-72 text-sm leading-6">${e(content.system.hint)}</p>
             </div>
-            <button type="button" id="planning-ask" data-consult class="btn btn-primary mt-4 h-auto min-h-12 whitespace-normal border-2 border-gold px-6 py-3 text-sm hover:border-gold">${e(content.system.askCta)} <span aria-hidden="true">↗</span></button>
+            <button type="button" id="planning-ask" data-consult class="btn btn-primary mt-4 h-auto min-h-12 whitespace-normal border-2 border-gold px-6 py-3 text-sm hover:border-gold">${e(content.consultation.cta)} <span aria-hidden="true">↗</span></button>
           </div>
           ${content.categories.map((category, index) => `<button type="button" data-category="${index}" aria-controls="planning-detail" aria-pressed="false" class="btn btn-primary z-10 aspect-square h-auto min-h-0 w-full max-w-40 self-center justify-self-center whitespace-normal rounded-full border-2 border-gold p-3 text-center text-xs hover:border-gold aria-pressed:bg-gold aria-pressed:text-navy md:absolute md:w-[18%] md:max-w-none ${wheelPositions[index] ?? ''}">${e(category.name)}</button>`).join('')}
         </div>
@@ -191,7 +191,7 @@ app.innerHTML = `
     <div class="mx-auto max-w-6xl">
       <div class="grid gap-10 border-b border-navy/30 pb-12 md:grid-cols-2 lg:grid-cols-3">
         <div>${logo()}<p class="mt-6 max-w-64 text-sm leading-6">${e(content.footer.tagline)}</p></div>
-        <div><h2 class="text-sm font-semibold">Connect With Us</h2><a class="mt-5 block break-words text-sm underline underline-offset-4" href="mailto:${e(content.brand.email)}">${e(content.brand.email)}</a><div class="mt-6">${button(true)}</div></div>
+        <div><h2 class="text-sm font-semibold">Connect With Us</h2><a class="mt-5 block break-words text-sm underline underline-offset-4" href="mailto:${e(content.brand.email)}">${e(content.brand.email)}</a><div class="mt-6">${button()}</div></div>
         <div><h2 class="text-sm font-semibold">Follow Along</h2><div class="mt-5 flex flex-col gap-3 text-sm">${content.footer.socialLinks.length ? renderSocial(content.footer.socialLinks) : `<p class="leading-6">${e(content.footer.socialPending)}</p>`}</div></div>
       </div>
       <h2 class="mt-8 text-xs font-semibold uppercase tracking-widest">Disclaimer</h2>
